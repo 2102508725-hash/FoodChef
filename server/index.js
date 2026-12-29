@@ -3,7 +3,7 @@ import { getDb, closeDb } from "./db/database.js";
 import { seedDatabase } from "./db/seed.js";
 import { createApp } from "./app.js";
 
-const PORT = Number(process.env.PORT || 5000);
+const PORT = Number(process.env.PORT || 3001);
 
 const db = getDb();
 seedDatabase(db);

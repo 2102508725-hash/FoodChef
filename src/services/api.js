@@ -22,14 +22,22 @@ async function request(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(`/api${path}`, {
-    ...options,
-    headers,
-    credentials: "include",
-  });
+  let res;
+  try {
+    res = await fetch(`/api${path}`, {
+      ...options,
+      headers,
+      credentials: "include",
+    });
+  } catch {
+    throw new Error("Cannot connect to the FoodChef backend server. Please run 'npm run dev' to start both API and web.");
+  }
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
+    if (res.status >= 500 && !data.error) {
+      throw new Error("FoodChef API server is not responding. Please make sure the backend server is running.");
+    }
     const detailMsg = data.details?.map((d) => d.message).join(", ");
     throw new Error(detailMsg || data.error || `Request failed (${res.status})`);
   }

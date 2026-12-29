@@ -33,9 +33,9 @@
    cp .env.example .env
    ```
 
-3. **Run in development** (starts both Express API on `:5000` and Vite on `:5173`):
+3. **Run in development** (starts both Express API on `:3001` and Vite on `:5173`):
    ```bash
-   npm run dev:all
+   npm run dev
    ```
 
 4. **Run in production**:
@@ -53,7 +53,7 @@
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
-| `PORT` | `5000` | Backend HTTP port |
+| `PORT` | `3001` | Backend HTTP port |
 | `NODE_ENV` | `development` | `development`, `production`, or `test` |
 | `JWT_SECRET` | dev fallback | Required secret string in production |
 | `JWT_EXPIRES_IN` | `7d` | JWT expiration duration |

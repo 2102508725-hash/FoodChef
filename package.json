@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "concurrently -n API,WEB -c yellow,cyan \"node --watch server/index.js\" \"vite\"",
+    "dev:client": "vite",
     "server": "node --watch server/index.js",
     "dev:all": "concurrently -n API,WEB -c yellow,cyan \"node --watch server/index.js\" \"vite\"",
     "build": "vite build",

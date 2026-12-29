@@ -9,7 +9,7 @@ COPY . .
 RUN npm run build
 
 ENV NODE_ENV=production
-ENV PORT=5000
-EXPOSE 5000
+ENV PORT=3001
+EXPOSE 3001
 
 CMD ["node", "server/index.js"]
